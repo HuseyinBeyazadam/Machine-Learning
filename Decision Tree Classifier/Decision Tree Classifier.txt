@@ -1,0 +1,230 @@
+
+## 1. Decision Tree nedir?
+
+Decision Tree, Türkçede **Karar Ağacı** anlamına gelir.
+
+Bir karar ağacını günlük hayatta verdiğimiz kararlara benzetebiliriz.
+
+Örneğin, bugün dışarı çıkıp çıkmayacağına karar vermek istiyorsun:
+
+**Hava yağmurlu mu?**
+
+(Hayır)
+
+**Dışarı çık**
+
+(Evet)
+
+**Şemsiye var mı?**
+
+**Varsa çık**
+
+**Yoksa çıkma**
+
+İşte Decision Tree algoritması da buna benzer şekilde çalışır.
+
+Verileri inceler, sorular sorar ve cevaplara göre bir karar verir.
+
+Örneğin bir müşterinin kredi alıp alamayacağını tahmin etmek istiyorsak:
+
+- Geliri yeterli mi?
+- Kredi geçmişi iyi mi?
+- Mevcut borcu fazla mı?
+
+Bu sorulara göre müşteri için bir sınıflandırma yapar.
+
+## 2. Decision Tree'nin temel bileşenleri
+
+Bir karar ağacında bilmen gereken 4 temel kavram var.
+
+**1. Root Node (Kök Düğüm)**
+
+Ağacın başladığı ilk noktadır. İlk kararın verildiği yerdir.
+
+Örneğin: Gelir 30.000 TL'den fazla mı?
+
+---
+
+**2. Decision Node (Karar Düğümü)**
+
+Verilerin belirli özelliklerine göre soruların sorulduğu düğümlerdir.
+
+Örneğin: Kredi geçmişi iyi mi?
+
+---
+
+**3. Leaf Node (Yaprak Düğüm)**
+
+Ağacın son noktasıdır. Algoritmanın verdiği nihai kararı temsil eder.
+
+Örneğin: Krediyi onayla veya reddet.
+
+---
+
+**4. Branch (Dal)**
+
+Karar düğümlerinden çıkan yollardır. Soruların cevaplarına göre farklı dallara ilerlenir.
+
+## 3. Decision Tree nasıl öğrenir?
+
+Burası konunun en önemli noktası.
+
+Decision Tree algoritması, elindeki eğitim verilerini inceler ve hangi soruların verileri en iyi şekilde ayıracağını bulmaya çalışır.
+
+Örneğin elimizde şöyle bir veri kümesi olduğunu düşünelim:
+
+| Hava     | Nem    | Tenis oynandı mı? |
+| -------- | ------ | ----------------- |
+| Güneşli  | Yüksek | Hayır             |
+| Güneşli  | Normal | Evet              |
+| Yağmurlu | Yüksek | Evet              |
+| Bulutlu  | Normal | Evet              |
+| Yağmurlu | Normal | Hayır             |
+
+Algoritmanın amacı, hava ve nem bilgilerini kullanarak tenis oynanıp oynanmayacağını tahmin etmektir.
+
+Peki algoritma ilk soruyu nasıl seçer?
+
+Bunun için bazı matematiksel ölçümler kullanır.
+
+### 4. Entropy (Entropi)
+
+Entropy, verilerdeki **belirsizlik veya düzensizlik miktarını** ölçer.
+
+Şöyle düşün:
+
+Bir kutuda 10 top var.
+
+**Kutu A**
+
+(Düşük belirsizlik)
+
+10 yeşil top. Sonucu tahmin etmek kolay.
+
+**Kutu B**
+
+(Yüksek belirsizlik)
+
+5 yeşil, 5 mavi top. Sonucu tahmin etmek daha zor.
+
+İşte Entropy de verilerdeki bu karışıklığı ölçer.
+
+- Entropy = 0: Hiç belirsizlik yoktur. Veriler tamamen aynı sınıftadır.
+- Entropy yüksek: Sınıflar daha fazla karışmıştır.
+- Entropy düşük: Veriler daha düzenlidir.
+
+**Kısacası:** Algoritma, verilerdeki belirsizliği azaltmaya çalışır.
+
+### 5. Information Gain (Bilgi Kazancı)
+
+Information Gain, bir sorunun verilerdeki belirsizliği ne kadar azalttığını gösterir.
+
+Örneğin iki farklı soru sorabileceğimizi düşünelim:
+
+- Hava güneşli mi?
+- Nem yüksek mi?
+
+Bu sorulardan hangisi tenis oynayanlarla oynamayanları daha iyi ayırıyorsa onun Information Gain değeri daha yüksektir.
+
+Decision Tree, genellikle **Information Gain değeri en yüksek olan soruyu** tercih eder.
+
+Yani:
+
+- Yüksek Information Gain = Daha iyi ayırma.
+- Düşük Information Gain = Daha zayıf ayırma.
+
+Not: Her Decision Tree algoritması Information Gain kullanmaz. Örneğin bazıları Gini Impurity ölçütünü kullanır.
+
+### 6. Gini Impurity (Gini Safsızlığı)
+
+Gini Impurity de Entropy gibi verilerin ne kadar karışık olduğunu ölçer.
+
+Örneğin:
+
+- Bir gruptaki bütün örnekler aynı sınıftaysa Gini = 0 olur.
+- Farklı sınıflar birbirine karıştıkça Gini değeri yükselir.
+
+Decision Tree, Gini değerini düşürecek bölünmeleri tercih eder.
+
+**Entropy ve Gini arasındaki temel fark:**
+
+İkisi de verilerin saflığını ölçer ancak matematiksel hesaplama yöntemleri farklıdır.
+
+## 7. Overfitting (Aşırı Öğrenme)
+
+Decision Tree konusunda çok önemli bir problem de Overfitting'dir.
+
+Diyelim ki algoritmaya 100 tane eğitim verisi verdik.
+
+Algoritma bu verileri o kadar detaylı öğrendi ki, eğitim verilerindeki neredeyse bütün sonuçları doğru tahmin ediyor.
+
+Ancak daha önce hiç görmediği yeni veriler geldiğinde başarısız oluyor.
+
+Buna Overfitting denir.
+
+(Normal öğrenme)
+
+**Genelleme yapabilen ağaç**
+
+Önemli kuralları öğrenir, yeni veriler üzerinde de başarılı olmaya çalışır.
+
+---
+
+(Overfitting)
+
+**Aşırı detaylı ağaç**
+
+Eğitim verilerini ezberler, yeni verilerde başarısı düşebilir.
+
+Bunu önlemek için bazı yöntemler kullanılır:
+
+- **Max Depth:** Ağacın maksimum derinliğini sınırlar.
+- **Min Samples Split:** Bir düğümün bölünmesi için gereken minimum örnek sayısını belirler.
+- **Min Samples Leaf:** Bir yaprakta bulunması gereken minimum örnek sayısını belirler.
+- **Pruning (Budama):** Gereksiz dalları kaldırarak ağacı sadeleştirir.
+
+## 8. Decision Tree'nin avantajları ve dezavantajları
+
+| Avantajları                                    | Dezavantajları                                        |
+| ---------------------------------------------- | ----------------------------------------------------- |
+| Anlaşılması kolaydır.                          | Overfitting yapabilir.                                |
+| Görselleştirilmesi kolaydır.                   | Küçük veri değişikliklerine duyarlı olabilir.         |
+| Veri ölçeklendirme genellikle gerektirmez.     | Çok karmaşık ağaçlar oluşabilir.                      |
+| Sayısal ve kategorik özelliklerle çalışabilir. | Tek başına her veri kümesinde yüksek başarı sağlamaz. |
+
+## 9. Decision Tree hangi alanlarda kullanılır?
+
+- **Bankacılık:** Kredi başvurusunun onaylanıp onaylanmayacağını tahmin etme.
+- **Sağlık:** Hastalık sınıflandırması.
+- **E-ticaret:** Müşterinin ürün satın alıp almayacağını tahmin etme.
+- **Pazarlama:** Müşterileri farklı gruplara ayırma.
+- **Eğitim:** Öğrencinin başarılı olup olmayacağını tahmin etme.
+
+## 10. Classification ve Regression farkı
+
+Decision Tree'nin iki farklı kullanım şekli vardır:
+
+**Decision Tree Classifier**
+
+(Sınıflandırma)
+
+Tahmin edilen sonuç bir kategoridir.
+
+Örnek:
+
+- Hasta / Sağlıklı
+- Evet / Hayır
+- Spam / Spam değil
+
+**Decision Tree Regressor**
+
+(Regresyon)
+
+Tahmin edilen sonuç sayısal bir değerdir.
+
+Örnek:
+
+- Ev fiyatı
+- Maaş miktarı
+- Araç fiyatı
+

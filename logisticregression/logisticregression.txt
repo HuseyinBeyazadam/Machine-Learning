@@ -1,0 +1,33 @@
+# **Logistic Regression (Lojistik Regresyon)**
+
+- **Tanım:** Makine öğrenmesinde kullanılan bir sınıflandırma (Classification) algoritmasıdır.
+- **Amaç:** Bir verinin hangi sınıfa ait olduğunu tahmin etmektir.
+- **Kullanım:** Spam / Spam değil, Hasta / Sağlıklı, Geçti / Kaldı gibi problemler.
+
+**Nasıl çalışır?**
+
+1. Verileri alır.
+2. Matematiksel hesaplama yapar.
+3. Sigmoid fonksiyonundan geçirir.
+4. 0 ile 1 arasında olasılık üretir.
+5. 0.5 eşik değerine göre sınıflandırır.
+
+**Örnek:**
+
+- 0.80 → Sınıf 1
+- 0.30 → Sınıf 0
+
+**Önemli kavramlar:**
+
+- `Sigmoid:` Sonucu 0-1 arasına getirir.
+- `Threshold:` Sınıf belirleme eşiğidir.
+- `Loss Function:` Modelin hatasını ölçer.
+- `fit():` Modeli eğitir.
+- `predict():` Tahmin yapar.
+- `predict_proba():` Olasılık tahmini yapar.
+
+**Avantajları:** Hızlı, basit ve yorumlanabilir.
+
+**Dezavantajları:** Karmaşık doğrusal olmayan ilişkileri öğrenmekte zorlanır.
+
+**Kısaca:** Logistic Regression, bir olayın gerçekleşme olasılığını hesaplayıp onu belirli bir sınıfa atayan sınıflandırma algoritmasıdır.

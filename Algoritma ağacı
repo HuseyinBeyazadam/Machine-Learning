@@ -1,0 +1,77 @@
+MAKİNE ÖĞRENMESİ
+│
+├── 1. DENETİMLİ ÖĞRENME (Supervised)
+│   ├── Regresyon
+│   │   ├── Doğrusal Regresyon
+│   │   ├── Polinom Regresyon
+│   │   ├── Ridge / Lasso / ElasticNet
+│   │   └── Destek Vektör Regresyonu (SVR)
+│   ├── Sınıflandırma
+│   │   ├── Lojistik Regresyon
+│   │   ├── k-En Yakın Komşu (k-NN)
+│   │   ├── Naive Bayes
+│   │   ├── Destek Vektör Makineleri (SVM)
+│   │   └── Karar Ağacı
+│   └── Topluluk (Ensemble) Yöntemleri
+│       ├── Bagging
+│       │   └── Random Forest
+│       ├── Boosting
+│       │   ├── AdaBoost
+│       │   ├── Gradient Boosting
+│       │   ├── XGBoost
+│       │   ├── LightGBM
+│       │   └── CatBoost
+│       └── Stacking
+│
+├── 2. DENETİMSİZ ÖĞRENME (Unsupervised)
+│   ├── Kümeleme (Clustering)
+│   │   ├── K-Means
+│   │   ├── Hiyerarşik Kümeleme
+│   │   ├── DBSCAN
+│   │   └── Gaussian Mixture Model (GMM)
+│   ├── Boyut İndirgeme
+│   │   ├── PCA
+│   │   ├── t-SNE
+│   │   ├── UMAP
+│   │   └── LDA (Linear Discriminant Analysis)
+│   ├── Birliktelik Kuralları
+│   │   ├── Apriori
+│   │   └── FP-Growth
+│   └── Anomali Tespiti
+│       ├── Isolation Forest
+│       └── One-Class SVM
+│
+├── 3. YARI DENETİMLİ ÖĞRENME (Semi-Supervised)
+│   ├── Self-Training
+│   ├── Label Propagation
+│   └── Co-Training
+│
+├── 4. PEKİŞTİRMELİ ÖĞRENME (Reinforcement Learning)
+│   ├── Model Tabanlı
+│   │   └── Dyna-Q
+│   └── Modelsiz
+│       ├── Değer Tabanlı
+│       │   ├── Q-Learning
+│       │   ├── SARSA
+│       │   └── DQN
+│       └── Politika Tabanlı
+│           ├── REINFORCE
+│           ├── A2C / A3C
+│           ├── PPO
+│           └── DDPG / SAC
+│
+└── 5. DERİN ÖĞRENME (Deep Learning)
+    ├── MLP (Çok Katmanlı Algılayıcı)
+    ├── CNN (Evrişimli Sinir Ağları)
+    │   └── ResNet, VGG, EfficientNet
+    ├── RNN Ailesi
+    │   ├── LSTM
+    │   └── GRU
+    ├── Transformer
+    │   ├── BERT, GPT, T5
+    │   └── Vision Transformer (ViT)
+    ├── Üretken Modeller
+    │   ├── Autoencoder / VAE
+    │   ├── GAN
+    │   └── Difüzyon Modelleri
+    └── Graf Sinir Ağları (GNN)

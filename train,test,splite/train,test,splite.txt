@@ -1,0 +1,35 @@
+**Train-Test Split (Makine Öğrenmesi)**
+
+Train-Test Split, verileri eğitim ve test olmak üzere ikiye ayırma işlemidir.
+
+**1. Train Set (Eğitim Verisi):**\
+Modelin öğrenmesi için kullanılır. Genellikle verilerin %80'i ayrılır.
+
+**2. Test Set (Test Verisi):**\
+Modelin başarısını ölçmek için kullanılır. Genellikle verilerin %20'si ayrılır.
+
+**3. Önemli Kavramlar:**
+
+- Overfitting: Modelin verileri ezberlemesi ve yeni verilerde başarısız olmasıdır.
+- Underfitting: Modelin yeterince öğrenememesidir.
+- Generalization: Modelin daha önce görmediği verilerde de başarılı olmasıdır.
+
+**4. Önemli Terimler:**
+
+- X: Girdi verileri (Features).
+- y: Hedef veriler (Target).
+- Fit: Modeli eğitme işlemidir.
+- Predict: Tahmin yapma işlemidir.
+- Random State: Verilerin her seferinde aynı şekilde bölünmesini sağlar.
+
+**Kısaca:**
+
+Train = Öğrenme
+
+Test = Sınav
+
+Fit = Eğitim
+
+Predict = Tahmin
+
+Train-Test Split = Veriyi bölme işlemi.

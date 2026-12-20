@@ -1,0 +1,35 @@
+# RANDOM FOREST CLASSIFIER
+
+**Tanım:**
+Birden fazla Decision Tree (Karar Ağacı) modelini birleştirerek sınıflandırma yapan Ensemble Learning algoritmasıdır.
+
+**Çalışma Mantığı:**
+- Veriden rastgele örnekler seçilir (Bootstrap Sampling).
+- Birden fazla karar ağacı oluşturulur.
+- Her ağaç tahmin yapar.
+- Çoğunluk oylaması (Majority Voting) ile sonuç belirlenir.
+
+**Önemli Parametreler:**
+- `n_estimators`: Oluşturulacak ağaç sayısı.
+- `max_depth`: Ağaçların maksimum derinliği.
+- `criterion`: Bölünme ölçütü (Gini / Entropy).
+- `min_samples_split`: Bir düğümün bölünmesi için gereken minimum örnek sayısı.
+- `random_state`: Sonuçların tekrarlanabilirliğini sağlar.
+
+**Avantajları:**
+- Overfitting riskini azaltabilir.
+- Genellikle yüksek doğruluk sağlar.
+- Feature Importance sunar.
+
+**Dezavantajları:**
+- Tek Decision Tree'ye göre daha yavaştır.
+- Yorumlanması daha zordur.
+- Daha fazla bellek kullanır.
+
+**Önemli Notlar:**
+- Classification: Majority Voting kullanır.
+- Regression: Tahminlerin ortalamasını kullanır.
+- `feature_importances_`: Değişkenlerin önemini gösterir.
+
+**Python Kütüphanesi:**
+`from sklearn.ensemble import RandomForestClassifier`

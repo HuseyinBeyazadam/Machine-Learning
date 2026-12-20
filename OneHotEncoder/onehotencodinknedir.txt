@@ -1,0 +1,30 @@
+**One-Hot Encoding Nedir?**
+
+One-Hot Encoding, makine öğrenmesinde (Machine Learning) kategorik verileri sayısal verilere dönüştürmek için kullanılan bir yöntemdir.
+
+Her kategoriye ayrı bir sütun oluşturulur. İlgili kategori 1, diğer kategoriler ise 0 değeri alır.
+
+**Örnek:**
+
+Renk sütununda şu değerler olsun:
+
+```
+Renk
+----
+Kırmızı
+Mavi
+Yeşil
+```
+
+One-Hot Encoding uygulandıktan sonra:
+
+```
+Kırmızı  Mavi  Yeşil
+   1      0      0
+   0      1      0
+   0      0      1
+```
+
+**Avantajı:** Kategorik verileri makine öğrenmesi algoritmalarının anlayabileceği sayısal formata dönüştürür.
+
+**Kısaca:** Her kategoriyi ayrı bir sütunla temsil eder ve yalnızca ilgili kategorinin değerini 1 yapar.

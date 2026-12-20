@@ -1,0 +1,24 @@
+LABEL ENCODER NEDİR?
+
+LabelEncoder, makine öğrenmesinde metinsel (kategorik) verileri sayısal değerlere dönüştürmek için kullanılan bir araçtır.
+
+NE İŞE YARAR?
+- Metinleri sayılara dönüştürür.
+- Makine öğrenmesi algoritmalarının verileri işlemesini kolaylaştırır.
+
+ÖRNEK:
+["Kırmızı", "Mavi", "Yeşil", "Kırmızı"]
+
+Dönüştürülmüş hali:
+[0, 1, 2, 0]
+
+PYTHON KULLANIMI:
+from sklearn.preprocessing import LabelEncoder
+
+le = LabelEncoder()
+veri = ["Kırmızı", "Mavi", "Yeşil", "Kırmızı"]
+
+sonuc = le.fit_transform(veri)
+
+KISACA:
+LabelEncoder, kategorik metinsel verileri sayısal etiketlere dönüştürür.

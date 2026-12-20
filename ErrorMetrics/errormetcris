@@ -1,0 +1,44 @@
+
+
+# **Machine Learning – Error Metrics**
+
+Bu metrikler, modelin tahminlerinin gerçek değerlere ne kadar yakın olduğunu ölçer.
+
+### **1. MSE (Mean Squared Error)**
+
+- Hataların karelerinin ortalamasını alır.
+- Büyük hataları daha fazla cezalandırır.
+- Küçük olması iyidir.
+
+
+### **2. RMSE (Root Mean Squared Error)**
+
+- MSE'nin kareköküdür.
+- Hata miktarını gerçek veri biriminde gösterir.
+- Büyük hatalara duyarlıdır.
+
+
+### **3. MAE (Mean Absolute Error)**
+
+- Hataların mutlak değerlerinin ortalamasını alır.
+- Ortalama ne kadar hata yaptığımızı gösterir.
+- Büyük hatalardan MSE kadar etkilenmez.
+
+
+### **4. MAPE (Mean Absolute Percentage Error)**
+
+- Tahmin hatasını yüzde (%) olarak gösterir.
+- Modelin yüzde kaç yanıldığını anlamamızı sağlar.
+- Gerçek değer sıfırsa kullanılamaz.
+
+
+## **Kısaca ezberle!**
+
+| Metrik | Mantığı                          |
+| ------ | -------------------------------- |
+| MSE    | Hataların karelerinin ortalaması |
+| RMSE   | MSE'nin karekökü                 |
+| MAE    | Mutlak hataların ortalaması      |
+| MAPE   | Yüzdelik hata                    |
+
+**Unutma:** Dördünde de genel olarak sonuç ne kadar küçükse model o kadar iyidir. 🤝

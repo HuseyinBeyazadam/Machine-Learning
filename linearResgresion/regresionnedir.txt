@@ -1,0 +1,22 @@
+Regresyon (Regression), en basit tanımıyla, bir değişkenin başka bir değişkenle nasıl bir ilişki içinde olduğunu inceleyen istatistiksel bir analiz yöntemidir.
+
+Regresyon analizi, bir değişkenin değerini başka değişkenlerden yararlanarak tahmin etmek için kullanılır.
+Basit bir örnek
+Bir öğrencinin ders çalışma süresi ile sınav notu arasındaki ilişkiyi inceleyelim:
+- 1 saat çalışan öğrenci: 50 puan
+- 2 saat çalışan öğrenci: 60 puan
+- 3 saat çalışan öğrenci: 70 puan
+- 4 saat çalışan öğrenci: 80 puan
+Burada çalışma süresi arttıkça sınav notunun da arttığını görüyoruz.
+
+Regresyon analizi sayesinde 5 saat çalışan bir öğrencinin tahmini notunun kaç olabileceğini hesaplayabiliriz.
+Regresyon türleri
+1. Lineer regresyon: İki değişken arasındaki doğrusal ilişkiyi inceler. (y = mx + b)
+2. Çoklu doğrusal regresyon: Bir değişkeni birden fazla değişkenle açıklar.
+3. Lojistik regresyon: Bir sonucun belirli kategorilerden hangisine ait olduğunu tahmin eder.
+Regresyon ne işe yarar?
+- Gelecekteki satış miktarını tahmin etmek.
+- Ev fiyatlarını belirleyen faktörleri incelemek.
+- Öğrenci başarısını etkileyen faktörleri analiz etmek.
+- Ekonomik veriler arasındaki ilişkileri araştırmak.
+Kısacası: Regresyon, "Bir değişken değiştiğinde diğer değişken nasıl değişir ve bundan yararlanarak tahmin yapabilir miyiz?" sorusuna cevap arar.

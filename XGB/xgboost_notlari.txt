@@ -1,0 +1,64 @@
+XGBOOST (XGB) NOTLARI
+=====================
+
+1. XGBOOST NEDİR?
+-----------------
+XGBoost, "eXtreme Gradient Boosting" ifadesinin kısaltmasıdır. Karar ağaçlarına
+dayanan, güçlü ve çok popüler bir makine öğrenmesi algoritmasıdır.
+
+
+2. TEMEL MANTIĞI
+----------------
+Tek bir büyük model kurmak yerine, çok sayıda küçük karar ağacı SIRAYLA eğitilir:
+
+- İlk ağaç tahmin yapar ve bu tahmin hatalı olur.
+- İkinci ağaç, ilk ağacın hatalarını düzeltmeye odaklanır.
+- Üçüncü ağaç, kalan hataları düzeltmeye çalışır.
+- Bu süreç devam eder; sonunda tüm ağaçların tahminleri toplanarak nihai sonuç
+  elde edilir.
+
+Bu yönteme "boosting" (güçlendirme) denir.
+"Gradient" kısmı, hataları azaltmak için gradyan inişi (gradient descent)
+mantığının kullanılmasından gelir.
+
+
+3. NE İŞE YARAR?
+----------------
+- Sınıflandırma: Spam tespiti, müşteri kaybı (churn) tahmini, sahtekarlık tespiti.
+- Regresyon: Ev fiyatı tahmini, satış tahmini, talep tahmini.
+- Sıralama (ranking): Arama sonuçlarını veya önerileri sıralama.
+
+
+4. NEDEN POPÜLER?
+-----------------
+- Yüksek doğruluk: Özellikle tablo (yapılandırılmış) verilerde çoğu zaman en iyi
+  sonuçlardan birini verir. Kaggle yarışmalarında çok kullanılmıştır.
+- Hızlı: Paralel işlem ve optimize edilmiş yapı sayesinde hızlı çalışır.
+- Eksik veriyi yönetir: Boş (NaN) değerleri kendi içinde işleyebilir.
+- Aşırı öğrenmeye karşı önlem: L1/L2 düzenlileştirme (regularization) içerir.
+- Özellik önemi: Hangi değişkenin tahmine ne kadar katkı verdiğini gösterir.
+
+
+5. ÖNEMLİ HİPERPARAMETRELER
+---------------------------
+- n_estimators: Ağaç sayısı.
+- learning_rate: Her ağacın katkı oranı. Küçük değer = daha yavaş ama daha
+  dengeli öğrenme.
+- max_depth: Ağaçların maksimum derinliği. Büyük değer aşırı öğrenme riskini
+  artırır.
+- subsample: Her ağaçta kullanılacak satır oranı.
+- colsample_bytree: Her ağaçta kullanılacak sütun (özellik) oranı.
+
+
+6. NE ZAMAN TERCİH EDİLMEZ?
+---------------------------
+- Görüntü, ses ve doğal dil gibi yapılandırılmamış verilerde genellikle derin
+  öğrenme modelleri daha başarılıdır.
+- Çok küçük veri setlerinde aşırı öğrenme riski artabilir.
+
+
+7. KISA ÖZET
+------------
+XGBoost, hataları adım adım düzelten birçok karar ağacını birleştiren, hızlı ve
+yüksek doğruluklu bir algoritmadır. Tablo verilerinde sınıflandırma ve regresyon
+problemleri için en güçlü seçeneklerden biridir.

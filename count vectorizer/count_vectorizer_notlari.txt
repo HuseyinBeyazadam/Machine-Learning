@@ -1,0 +1,103 @@
+COUNT VECTORIZER (Makine Öğrenmesi) – ÖZET NOTLAR
+
+1.  CountVectorizer NEDİR?
+
+-   CountVectorizer, metin verilerini makine öğrenmesi algoritmalarının
+    kullanabileceği sayısal özelliklere dönüştüren bir yöntemdir.
+-   Metin içindeki kelimelerin kaç kez geçtiğini sayar.
+-   Scikit-learn kütüphanesinde sklearn.feature_extraction.text
+    modülünde bulunur.
+-   Temel yaklaşımı Bag of Words (Kelime Torbası) modelidir.
+
+2.  NASIL ÇALIŞIR? CountVectorizer genel olarak şu adımları izler:
+
+1)  Metinleri alır.
+2)  Metinleri kelimelere (token’lara) ayırır.
+3)  Kelimelerden bir kelime sözlüğü (vocabulary) oluşturur.
+4)  Her metin için sözlükteki kelimelerin kaç kez geçtiğini sayar.
+5)  Sonuçta belge-kelime matrisi üretir.
+
+Örnek metinler: - “kedi süt içer” - “köpek süt içer”
+
+Oluşan kelime sözlüğü (sıra örnektir): [“içer”, “kedi”, “köpek”, “süt”]
+
+Sayım matrisi: içer kedi köpek süt “kedi süt içer” 1 1 0 1 “köpek süt
+içer” 1 0 1 1
+
+Her satır bir belgeyi/metni, her sütun bir kelimeyi temsil eder.
+Hücredeki sayı, kelimenin o metinde kaç kez geçtiğini gösterir.
+
+3.  PYTHON İLE KULLANIMI
+
+from sklearn.feature_extraction.text import CountVectorizer
+
+metinler = [ “kedi süt içer”, “köpek süt içer”]
+
+vectorizer = CountVectorizer() X = vectorizer.fit_transform(metinler)
+
+print(vectorizer.get_feature_names_out()) print(X.toarray())
+
+Açıklama: - CountVectorizer(): Nesneyi oluşturur. - fit(): Veriyi
+inceleyip kelime sözlüğünü öğrenir. - transform(): Metinleri sayım
+matrisine dönüştürür. - fit_transform(): fit ve transform işlemlerini
+art arda yapar. - get_feature_names_out(): Öğrenilen kelimeleri/sütun
+adlarını verir. - toarray(): Seyrek matrisi normal NumPy dizisine
+çevirir.
+
+4.  ÖNEMLİ PARAMETRELER
+
+-   lowercase=True: Varsayılan olarak büyük harfleri küçük harfe
+    dönüştürür.
+-   stop_words: “ve”, “ile” gibi sık geçen, çoğu zaman az bilgi taşıyan
+    kelimeleri çıkarabilir. Türkçe için uygun durak kelime listesini
+    ayrıca vermek gerekebilir.
+-   max_features: Sözlüğe alınacak en fazla kelime sayısını sınırlar.
+-   min_df: Bir kelimenin sözlüğe alınması için en az kaç belgede
+    bulunması gerektiğini belirler.
+-   max_df: Çok fazla belgede geçen kelimeleri elemek için üst sınır
+    belirler.
+-   ngram_range: Tek kelimelerin veya kelime gruplarının (n-gram)
+    kullanılmasını sağlar. Örneğin (1, 2), unigram ve bigram üretir.
+-   binary=True: Kelime sayısı yerine yalnızca var/yok bilgisini (0
+    veya 1) kullanır.
+
+5.  AVANTAJLARI
+
+-   Kullanımı kolay ve hızlıdır.
+-   Metinleri sayısal verilere dönüştürür.
+-   Kelime tekrar sayılarını korur.
+-   Metin sınıflandırma ve duygu analizi gibi görevlerde kullanılabilir.
+
+6.  DEZAVANTAJLARI
+
+-   Kelimelerin anlamını ve bağlamını anlamaz.
+-   Kelime sırasını dikkate almaz (n-gram kullanılmadığı sürece).
+-   Eş anlamlı kelimeleri aynı kabul etmez.
+-   Çok büyük sözlüklerde yüksek boyutlu veri oluşturabilir.
+-   Sık kullanılan kelimeler, önemli olup olmadıklarına bakılmadan
+    yüksek sayım alabilir.
+
+7.  COUNT VECTORIZER VE TF-IDF FARKI
+
+-   CountVectorizer: Kelimenin belgede kaç kez geçtiğini sayar.
+-   TF-IDF: Kelimenin belge içindeki sıklığını ve tüm belgelerde ne
+    kadar yaygın olduğunu birlikte değerlendirerek ağırlık verir.
+-   Bir kelime çok sık geçse bile tüm belgelerde yaygınsa TF-IDF
+    ağırlığı düşük olabilir.
+
+8.  DİKKAT EDİLMESİ GEREKENLER
+
+-   Eğitim verisi üzerinde fit veya fit_transform yapılmalıdır.
+-   Test verisine yalnızca eğitimde öğrenilen sözlükle transform
+    uygulanmalıdır. Test verisine yeniden fit yapmak veri sızıntısına
+    yol açabilir.
+-   CountVectorizer çıktısı genellikle seyrek (sparse) matristir;
+    gereksiz yere toarray() kullanmak belleği tüketebilir.
+-   Türkçe metinlerde ekler, yazım farklılıkları ve karakterler kelime
+    sayımını etkileyebilir. Gerekirse metin ön işleme uygulanmalıdır.
+
+9.  KISA ÖZET CountVectorizer, metinleri kelime sıklıklarına göre
+    sayısal vektörlere dönüştürür. Önce kelime sözlüğü oluşturur, sonra
+    her metindeki kelimeleri sayarak belge-kelime matrisi üretir. Basit
+    ve etkili bir başlangıç yöntemidir; ancak kelimelerin anlamını ve
+    bağlamını tek başına yakalayamaz.

@@ -1,0 +1,67 @@
+CONFUSION MATRIX (KARMAŞIKLIK MATRİSİ)
+
+Confusion Matrix, Machine Learning'de sınıflandırma (Classification) modellerinin tahmin performansını değerlendirmek için kullanılan bir tablodur.
+
+Modelin doğru ve yanlış tahminlerini gösterir.
+
+4 TEMEL KAVRAM
+
+1. True Positive (TP):
+Gerçekte pozitif olan bir verinin model tarafından doğru şekilde pozitif tahmin edilmesidir.
+Örnek: Gerçek bir fraud işleminin doğru tespit edilmesi.
+
+2. True Negative (TN):
+Gerçekte negatif olan bir verinin model tarafından doğru şekilde negatif tahmin edilmesidir.
+Örnek: Normal bir banka işleminin normal olarak tanınması.
+
+3. False Positive (FP):
+Gerçekte negatif olan bir verinin yanlışlıkla pozitif tahmin edilmesidir.
+Örnek: Normal bir işlemin fraud olarak işaretlenmesi.
+
+4. False Negative (FN):
+Gerçekte pozitif olan bir verinin yanlışlıkla negatif tahmin edilmesidir.
+Örnek: Fraud bir işlemin normal olarak değerlendirilmesi.
+
+TEMEL METRİKLER
+
+- Accuracy (Doğruluk): Tüm tahminler içinde doğru tahminlerin oranı.
+  (TP + TN) / (TP + TN + FP + FN)
+
+- Precision (Kesinlik): Pozitif tahmin edilen verilerin ne kadarının gerçekten pozitif olduğu.
+  TP / (TP + FP)
+
+- Recall (Duyarlılık): Gerçek pozitif verilerin ne kadarının model tarafından bulunduğu.
+  TP / (TP + FN)
+
+- F1-Score: Precision ve Recall değerlerinin harmonik ortalaması. İkisi arasındaki dengeyi gösterir.
+
+FRAUD DETECTION ÖRNEĞİ
+
+Bir banka, işlemlerin dolandırıcılık (fraud) olup olmadığını tahmin eden bir model kullanır.
+
+- TP: Fraud işlemi doğru tespit edildi.
+- TN: Normal işlem doğru tanındı.
+- FP: Normal işlem yanlışlıkla fraud olarak işaretlendi.
+- FN: Fraud işlem gözden kaçırıldı.
+
+Fraud Detection'da Recall özellikle önemlidir; çünkü gerçek dolandırıcılık işlemlerini kaçırmak ciddi kayıplara yol açabilir. Ancak FP de önemlidir; fazla sayıda normal işlemi engellemek müşterileri mağdur edebilir.
+
+SKLEARN İLE CONFUSION MATRIX
+
+Python'da Scikit-learn kütüphanesiyle hesaplanabilir:
+
+from sklearn.metrics import confusion_matrix
+
+y_true = [0, 0, 1, 1, 0, 1]
+y_pred = [0, 0, 1, 0, 0, 1]
+
+cm = confusion_matrix(y_true, y_pred)
+print(cm)
+
+Not: Scikit-learn çıktısında ikili sınıflandırmada, varsayılan etiket sırası [0, 1] olduğunda matris şu düzendedir:
+[[TN, FP],
+ [FN, TP]]
+
+KISACA
+
+Confusion Matrix, modelin sadece kaç tahmini doğru yaptığını değil, hangi tür hataları yaptığını da anlamamızı sağlar. Özellikle Fraud Detection, spam tespiti ve hastalık sınıflandırması gibi problemlerde kullanılır.

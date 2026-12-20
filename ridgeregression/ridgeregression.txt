@@ -1,0 +1,54 @@
+# **Ridge Regresyonu (Kısa ve Basit Not)**
+
+**Ridge regresyonu**, doğrusal regresyonda modelin aşırı öğrenmesini (overfitting) önlemek için kullanılan bir yöntemdir.
+
+### **1. Neden kullanılır?**
+
+- Modelin katsayıları çok büyüyebilir.
+- Bağımsız değişkenler arasında yüksek ilişki olabilir.
+- Model eğitim verisinde başarılı olup yeni verilerde başarısız olabilir.
+
+Ridge regresyonu bu sorunları azaltmaya çalışır.
+
+### **2. Nasıl çalışır?**
+
+Normal doğrusal regresyon, tahmin hatasını en aza indirmeye çalışır.
+
+Ridge regresyonu ise:
+
+- Tahmin hatasını azaltır.
+- Katsayıların çok büyümesini engeller.
+- Katsayıları sıfıra yaklaştırır.
+
+### **3. Lambda (λ) nedir?**
+
+Lambda, modele uygulanan cezanın miktarını belirler.
+
+- λ = 0 → Normal doğrusal regresyon.
+- λ arttıkça → Katsayılar küçülür.
+- λ çok büyük olursa → Model yetersiz öğrenebilir.
+
+### **4. Matematiksel formülü**
+
+\\[ RSS+\lambda\sum\_{j=1}^{p}\beta_j^2 \\]
+
+- RSS: Tahmin hatalarının kareleri toplamı.
+- λ: Ceza miktarı.
+- β: Model katsayıları.
+
+### **5. Ridge ve Lasso farkı**
+
+- **Ridge (L2):** Katsayıları küçültür ama genellikle sıfırlamaz.
+- **Lasso (L1):** Katsayıları küçültebilir ve bazılarını tamamen sıfırlar.
+
+### **6. Ne zaman kullanılır?**
+
+- Çok fazla bağımsız değişken varsa.
+- Değişkenler arasında yüksek korelasyon varsa.
+- Overfitting problemi varsa.
+
+**Sınavlık özet:**
+
+Ridge regresyonu, doğrusal regresyona L2 ceza terimi ekleyen bir düzenlileştirme yöntemidir. Model katsayılarını küçülterek overfitting problemini azaltır. Lambda cezanın gücünü belirler. Katsayıları genellikle tam olarak sıfırlamaz.
+
+**Akılda tut:** Ridge = L2 = Katsayıları küçültme.

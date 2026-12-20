@@ -1,0 +1,21 @@
+Modeller önce **veride etiket (doğru cevap) var mı yok mu** diye ayrılır, sonra **ne tahmin ettiğine** göre.
+
+**1. Denetimli öğrenme (etiketli veri var)**
+- **Regresyon:** Sayı tahmin ediyorsun (ev fiyatı, satış miktarı). Doğrusal regresyon, karar ağacı regresyonu, random forest.
+- **Sınıflandırma:** Kategori tahmin ediyorsun (spam mi değil mi, müşteri gider mi kalır mı). Lojistik regresyon, KNN, karar ağacı, random forest, SVM, Naive Bayes.
+
+**2. Denetimsiz öğrenme (etiket yok)**
+- **Kümeleme:** Benzer verileri grupluyorsun. K-means, hiyerarşik kümeleme.
+- **Boyut azaltma:** Veriyi sadeleştiriyorsun. PCA.
+
+**3. Pekiştirmeli öğrenme:** Deneme-yanılmayla öğrenen ajanlar (oyun, robot). Kurslarda genelde sonlara doğru kısaca gelir.
+
+**Proje için seçim yöntemi**
+
+1. **Soruyu netleştir.** Ne tahmin etmek istiyorsun, elinde etiket var mı? Bu adım seçeneklerin yarısını eler.
+2. **Veriye bak.** Veri azsa basit modeller (lojistik/doğrusal regresyon) daha güvenlidir. Çok veri ve karmaşık ilişki varsa random forest gibi güçlü modeller denenir.
+3. **Açıklanabilirlik gerekiyor mu?** "Neden bu sonucu verdi" sorusu önemliyse karar ağacı ve lojistik regresyon iyidir. Sadece doğruluk önemliyse karmaşık modeller olur.
+4. **Basit modelle başla.** Önce bir baseline (mesela lojistik regresyon) kur, sonra 2-3 modeli aynı veride dene ve metriklerle kıyasla (doğruluk, F1, RMSE vb.).
+5. **Çapraz doğrulama kullan.** En iyisini sezgiyle değil, test sonuçlarına bakarak seç.
+
+Pratikte çoğu zaman "tek doğru model" yoktur. Problemi türüne göre daralt, 2-3 aday dene, sonuçlara göre karar ver.
